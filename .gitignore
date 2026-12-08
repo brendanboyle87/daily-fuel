@@ -1,0 +1,17 @@
+node_modules/
+dist/
+dist-min/
+.wrangler/
+.dev.vars
+.playwright-cli/
+output/playwright/
+*.log
+
+# Local deployment settings, Worker state and JSON data exports.
+wrangler.private.jsonc
+.dev.vars.*
+.env
+.env.*
+daily-fuel-????-??-??.json
+*.sqlite*
+.DS_Store

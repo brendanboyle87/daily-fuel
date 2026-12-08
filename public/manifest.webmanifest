@@ -1,0 +1,17 @@
+{
+  "name": "Daily Fuel Family Log",
+  "short_name": "Daily Fuel",
+  "description": "A private shared calorie-intake log for caregivers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f7f5ef",
+  "theme_color": "#173f36",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

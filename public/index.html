@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#173f36">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Daily Fuel">
+    <meta name="description" content="A private shared calorie-intake log for two caregivers.">
+    <link rel="manifest" href="/manifest.webmanifest">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.svg">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Daily Fuel</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Private family log</p>
+          <h1>Daily Fuel</h1>
+        </div>
+        <button class="sync-state" id="refresh-data" type="button" aria-label="Refresh shared data" aria-live="polite">
+          <span class="sync-dot"></span>
+          <span id="sync-label">Refresh</span>
+        </button>
+      </header>
+
+      <main>
+        <section class="date-switcher" aria-label="Choose date">
+          <button class="icon-button" id="previous-date" aria-label="Previous day">‹</button>
+          <button class="date-button" id="date-button">
+            <span id="date-label">Today</span>
+            <small id="date-detail"></small>
+          </button>
+          <button class="icon-button" id="next-date" aria-label="Next day">›</button>
+          <input class="visually-hidden" type="date" id="date-input" aria-label="Select a date">
+        </section>
+
+        <section class="progress-card" aria-labelledby="progress-title">
+          <div class="progress-copy">
+            <p class="card-label" id="progress-title">Calories consumed</p>
+            <div class="progress-number"><strong id="consumed-total">0</strong><span> / <span id="goal-total">—</span></span></div>
+            <p class="progress-message" id="progress-message">Start with the first meal or snack.</p>
+          </div>
+          <div class="progress-ring" id="progress-ring" aria-hidden="true">
+            <span id="progress-percent">—</span>
+          </div>
+          <button class="primary-button add-entry-trigger" id="add-entry-top">+ Log food or drink</button>
+        </section>
+
+        <aside class="install-card" id="install-card" hidden>
+          <div>
+            <strong>Add Daily Fuel to your Home Screen</strong>
+            <p>In Safari, tap Share, then “Add to Home Screen.”</p>
+          </div>
+          <button class="text-button" id="dismiss-install">Dismiss</button>
+        </aside>
+
+        <nav class="tabbar" aria-label="App sections">
+          <button class="tab active" data-tab="today">Today</button>
+          <button class="tab" data-tab="week">7 days</button>
+          <button class="tab" data-tab="favorites">Favorites</button>
+          <button class="tab" data-tab="settings">Settings</button>
+        </nav>
+
+        <section class="view active" id="view-today">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">What was consumed</p>
+              <h2>Today’s log</h2>
+            </div>
+            <button class="secondary-button add-entry-trigger">Add</button>
+          </div>
+          <div id="entry-list" class="meal-list"></div>
+        </section>
+
+        <section class="view" id="view-week" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow" id="week-range-label">Last 7 completed days</p>
+              <h2>Seven-day view</h2>
+            </div>
+          </div>
+          <div class="week-card">
+            <div id="week-chart" class="week-chart" aria-label="Calories consumed during the last seven days"></div>
+            <div class="week-summary">
+              <div><span>Daily average</span><strong id="week-average">0</strong></div>
+              <div><span>Days reaching goal</span><strong id="week-days-met">—</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-favorites" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Make repeat foods fast</p>
+              <h2>Favorite foods</h2>
+            </div>
+            <button class="secondary-button" id="add-favorite">Add</button>
+          </div>
+          <div id="favorites-list" class="favorites-list"></div>
+        </section>
+
+        <section class="view" id="view-settings" hidden>
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">Family preferences</p>
+              <h2>Settings</h2>
+            </div>
+          </div>
+          <div class="settings-card">
+            <form id="goal-form" class="settings-row">
+              <label for="goal-input">
+                <strong>Daily calorie goal</strong>
+                <span>Shown as a target to reach, not a limit.</span>
+              </label>
+              <div class="inline-control">
+                <input id="goal-input" name="goal" type="number" inputmode="numeric" min="500" max="5000" required>
+                <button class="secondary-button" type="submit">Save</button>
+              </div>
+            </form>
+            <div class="settings-row">
+              <div>
+                <strong>Signed in as</strong>
+                <span id="account-email">—</span>
+              </div>
+            </div>
+            <div class="settings-row">
+              <div>
+                <strong>Download family data</strong>
+                <span>Includes entries, favorites, settings, and the audit log.</span>
+              </div>
+              <button class="secondary-button" id="export-data">Export</button>
+            </div>
+          </div>
+          <div class="privacy-note">
+            <strong>Built to collect less</strong>
+            <p>This version stores food entries and caregiver email attribution. It does not store photos, location, weight, diagnoses, school information, or advertising identifiers.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="entry-dialog" class="sheet-dialog">
+      <form method="dialog" id="entry-form" class="sheet-form">
+        <header class="sheet-header">
+          <div>
+            <p class="eyebrow" id="entry-dialog-eyebrow">Add to the log</p>
+            <h2 id="entry-dialog-title">Food or drink</h2>
+          </div>
+          <button class="icon-button close-dialog" type="button" aria-label="Close">×</button>
+        </header>
+        <input type="hidden" id="entry-id">
+        <fieldset>
+          <legend>Meal</legend>
+          <div class="choice-row meal-choices">
+            <label><input type="radio" name="meal" value="breakfast"><span>Breakfast</span></label>
+            <label><input type="radio" name="meal" value="lunch"><span>Lunch</span></label>
+            <label><input type="radio" name="meal" value="dinner"><span>Dinner</span></label>
+            <label><input type="radio" name="meal" value="snack"><span>Snack</span></label>
+          </div>
+        </fieldset>
+        <label class="field-label" for="food-name">Food or drink</label>
+        <input id="food-name" name="food_name" type="text" maxlength="100" autocomplete="off" placeholder="e.g. peanut butter toast" required>
+
+        <div class="two-column">
+          <label>
+            <span class="field-label">Calories if finished</span>
+            <input id="calories-offered" name="calories_offered" type="number" inputmode="numeric" min="1" max="5000" placeholder="240" required>
+          </label>
+          <label>
+            <span class="field-label">Date</span>
+            <input id="entry-date" name="local_date" type="date" required>
+          </label>
+        </div>
+
+        <fieldset>
+          <legend>How much was consumed?</legend>
+          <div class="choice-row portion-choices">
+            <label><input type="radio" name="consumed_percent" value="100"><span>All</span></label>
+            <label><input type="radio" name="consumed_percent" value="75"><span>¾</span></label>
+            <label><input type="radio" name="consumed_percent" value="50"><span>½</span></label>
+            <label><input type="radio" name="consumed_percent" value="25"><span>¼</span></label>
+          </div>
+        </fieldset>
+
+        <div class="calorie-preview"><span>Count toward today</span><strong id="calorie-preview">—</strong></div>
+        <label class="field-label" for="entry-notes">Optional note</label>
+        <textarea id="entry-notes" name="notes" maxlength="500" rows="2" placeholder="e.g. left the crust"></textarea>
+        <label class="checkbox-row" id="save-favorite-row">
+          <input type="checkbox" id="save-as-favorite">
+          <span>Save this as a favorite</span>
+        </label>
+        <p class="form-error" id="entry-error" aria-live="polite"></p>
+        <button class="primary-button full-width" type="submit" id="save-entry">Add to today</button>
+      </form>
+    </dialog>
+
+    <dialog id="favorite-dialog" class="sheet-dialog compact-dialog">
+      <form method="dialog" id="favorite-form" class="sheet-form">
+        <header class="sheet-header">
+          <div><p class="eyebrow" id="favorite-dialog-eyebrow">Quick entry</p><h2 id="favorite-dialog-title">New favorite</h2></div>
+          <button class="icon-button close-dialog" type="button" aria-label="Close">×</button>
+        </header>
+        <input type="hidden" id="favorite-id">
+        <label class="field-label" for="favorite-name">Food or drink</label>
+        <input id="favorite-name" name="name" type="text" maxlength="100" required>
+        <label class="field-label" for="favorite-calories">Calories for the usual serving</label>
+        <input id="favorite-calories" name="calories_offered" type="number" inputmode="numeric" min="1" max="5000" required>
+        <label class="field-label" for="serving-label">Serving description <span>(optional)</span></label>
+        <input id="serving-label" name="serving_label" type="text" maxlength="80" placeholder="e.g. one cup">
+        <p class="form-error" id="favorite-error" aria-live="polite"></p>
+        <button class="primary-button full-width" type="submit" id="save-favorite">Save favorite</button>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

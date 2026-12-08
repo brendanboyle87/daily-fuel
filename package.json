@@ -1,0 +1,26 @@
+{
+  "name": "daily-fuel-cloudflare",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate:assets": "node scripts/generate-assets.mjs",
+    "dev": "npm run generate:assets && wrangler dev --local --var ENVIRONMENT:development --var DEV_USER_EMAIL:parent@example.com",
+    "build": "npm run generate:assets && tsc --noEmit && wrangler deploy --dry-run --outdir dist",
+    "deploy": "npm run generate:assets && wrangler deploy --config wrangler.private.jsonc",
+    "db:migrate:local": "wrangler d1 migrations apply DB --local",
+    "db:migrate:remote": "wrangler d1 migrations apply DB --remote --config wrangler.private.jsonc",
+    "test": "vitest run",
+    "typecheck": "npm run generate:assets && tsc --noEmit",
+    "deploy:check": "npm run generate:assets && wrangler deploy --config wrangler.private.jsonc --dry-run --outdir dist"
+  },
+  "dependencies": {
+    "jose": "^6.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.4.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "wrangler": "^4.34.0"
+  }
+}
