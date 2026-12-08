@@ -2,9 +2,40 @@
 
 Daily Fuel is a shared food log designed for the moments after a meal. Choose a favorite, tap how much was eaten, and the app calculates the consumed portion. A second caregiver sees the same log on their phone.
 
-![Daily Fuel showing fictional food entries in a phone-sized browser](preview-iphone.png)
-
 The installable web app tracks meals, favorites and seven completed days of history. Caregivers can edit entries, change their daily goal in Settings and export the log with its audit history. A new database starts with an empty log and no goal. Existing installations read the goal already saved in D1.
+
+## See Daily Fuel in use
+
+The live app requires caregiver sign-in. These recordings show the same mobile interface using fictional meals and two demo accounts. You can watch on GitHub without an account.
+
+[Watch the 41-second narrated walkthrough (MP4)](docs/demo/daily-fuel-walkthrough.mp4) · [Phone screenshot](preview-iphone.png)
+
+<details open>
+<summary><strong>Log a partial serving and save a favorite</strong></summary>
+
+Alex logs blueberry oatmeal for breakfast, enters 300 calories for a full bowl, and taps **¾**. The preview shows 225 calories. Checking **Save this as a favorite** makes the full serving available for the next meal.
+
+![Alex logs three quarters of a 300-calorie bowl of oatmeal, saves it as a favorite, and sees 225 calories in Today.](docs/demo/log-a-portion.gif)
+
+</details>
+
+<details>
+<summary><strong>Reuse a favorite on a second phone</strong></summary>
+
+Morgan opens **Favorites → Use**, chooses lunch and taps **½**. Alex taps **Refresh** on the first phone and sees both caregivers’ entries. Breakfast and lunch now total 375 calories.
+
+![Morgan uses the saved oatmeal for a 150-calorie lunch. Alex refreshes and sees both attributed entries in the shared log.](docs/demo/share-a-favorite.gif)
+
+</details>
+
+<details>
+<summary><strong>Review a completed week and export the log</strong></summary>
+
+**7 days** shows the seven completed days before today. In the sample week, the daily average is 2,000 calories and three days reached the demo goal. **Settings → Export** downloads a JSON backup with entries, favorites, the saved goal and the audit history.
+
+![The seven-day chart displays the fictional week and its summary, followed by a successful export from Settings.](docs/demo/review-and-export.gif)
+
+</details>
 
 ## Run locally
 
